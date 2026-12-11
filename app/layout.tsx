@@ -1,6 +1,19 @@
-import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Caveat } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import {
+  Bricolage_Grotesque,
+  Plus_Jakarta_Sans,
+  JetBrains_Mono,
+  Caveat
+} from "next/font/google";
+import { ScrollRevealProvider } from "@/components/ScrollRevealProvider";
 import "./globals.css";
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-bricolage",
+  display: "swap"
+});
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -9,17 +22,31 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap"
 });
 
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-jetbrains",
+  display: "swap"
+});
+
 const caveat = Caveat({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["500", "600", "700"],
   variable: "--font-caveat",
   display: "swap"
 });
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FBF8F3" },
+    { media: "(prefers-color-scheme: dark)", color: "#0F161F" }
+  ]
+};
+
 export const metadata: Metadata = {
-  title: "Aeron Jhed V. Lachano — Computer Science Student & Aspiring Full-Stack Developer",
+  title: "Aeron Jhed V. Lachano — Computer Science Student & Software Developer",
   description:
-    "Portfolio of Aeron Jhed V. Lachano, a fourth-year Computer Science student at Laguna State Polytechnic University with experience in web development, machine learning, game development, and collaborative software projects.",
+    "Portfolio of Aeron Jhed V. Lachano, a fourth-year Computer Science student at Laguna State Polytechnic University building web applications, mobile apps, 2D games, and data-driven software.",
   keywords: [
     "Aeron Jhed Lachano",
     "Computer Science",
@@ -33,12 +60,12 @@ export const metadata: Metadata = {
   authors: [{ name: "Aeron Jhed V. Lachano" }],
   creator: "Aeron Jhed V. Lachano",
   openGraph: {
-    title: "Aeron Jhed V. Lachano — Portfolio",
+    title: "Aeron Jhed V. Lachano — Software Developer Portfolio",
     description:
-      "Fourth-year Computer Science student with hands-on experience in web development, machine learning, game development, and collaborative software projects.",
+      "Fourth-year Computer Science student building web platforms, Flutter mobile apps, 2D games in Godot, and applied data solutions.",
     type: "website",
     locale: "en_US",
-    siteName: "Aeron Jhed V. Lachano Portfolio"
+    siteName: "Aeron Jhed V. Lachano"
   },
   icons: {
     icon: "/assets/img/favicon.png",
@@ -52,7 +79,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${jakarta.variable} ${caveat.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${bricolage.variable} ${jakarta.variable} ${jetbrainsMono.variable} ${caveat.variable}`}
+    >
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -78,6 +109,10 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        <ScrollRevealProvider />
         <div className="sketch-notebook-margin" aria-hidden="true" />
         {children}
       </body>

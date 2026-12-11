@@ -1,51 +1,83 @@
 import React from "react";
-import { skillsData } from "@/data/skills";
+import {
+  focusAreasData,
+  softSkillsData,
+  technicalToolsData,
+  type FocusArea
+} from "@/data/skills";
+import { CodeIcon, CpuIcon, NetworkIcon } from "./Icons";
+
+function renderFocusIcon(icon: FocusArea["icon"]) {
+  switch (icon) {
+    case "code":
+      return <CodeIcon size={18} />;
+    case "brain":
+      return <CpuIcon size={18} />;
+    case "network":
+      return <NetworkIcon size={18} />;
+  }
+}
 
 export function Skills() {
   return (
     <section id="skills" className="section section--skills">
       <div className="container">
-        <div className="sketch-section-header">
-          <span className="sketch-label">Entry 04 — Technical Toolkit</span>
-          <h2 className="sketch-section-title">What I Work With</h2>
-          <p className="sketch-section-subtitle">
-            Skills I&apos;ve developed through coursework, projects, and
-            hands-on software development practice.
-          </p>
+        <div className="sketch-section-header" data-reveal="heading">
+          <span className="sketch-label sketch-label--caps">CAPABILITIES</span>
+          <h2 className="sketch-section-title">Skills &amp; Interests</h2>
         </div>
 
-        <div className="sketch-skills__grid">
-          {skillsData.map((group) => (
-            <div key={group.id} className="sketch-skill-card">
-              <div className="sketch-skill-card__header">
-                <div className="sketch-skill-card__title-wrap">
-                  <span className="sketch-skill-card__icon" aria-hidden="true">
-                    {group.icon === "code" && "</>"}
-                    {group.icon === "tools" && "⚡"}
-                    {group.icon === "brain" && "🧠"}
-                    {group.icon === "network" && "🌐"}
-                    {group.icon === "team" && "🤝"}
+        <div className="skills-capabilities__grid" data-reveal-group>
+          <div className="skills-panel">
+            <h3 className="skills-panel__title">Focus Areas</h3>
+            <div className="focus-area-list">
+              {focusAreasData.map((item) => (
+                <article key={item.id} className="focus-area-item">
+                  <span className="focus-area-item__icon" aria-hidden="true">
+                    {renderFocusIcon(item.icon)}
                   </span>
-                  <h3 className="sketch-skill-card__category">
-                    {group.category}
-                  </h3>
-                </div>
-                {group.annotation && (
-                  <span className="handwritten-chip" aria-hidden="true">
-                    {group.annotation}
-                  </span>
-                )}
-              </div>
+                  <div className="focus-area-item__body">
+                    <div className="focus-area-item__header">
+                      <h4 className="focus-area-item__title">{item.title}</h4>
+                      <span
+                        className={`focus-area-badge focus-area-badge--${item.badgeType}`}
+                      >
+                        {item.badge}
+                      </span>
+                    </div>
+                    <p className="focus-area-item__desc">{item.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
 
-              <div className="sketch-skill-card__tags">
-                {group.skills.map((skill) => (
-                  <span key={skill} className="sketch-skill-tag">
-                    {skill}
+          <div className="skills-panel">
+            <h3 className="skills-panel__title">Soft Skills</h3>
+            <div className="soft-skills-list">
+              {softSkillsData.map((skill) => (
+                <span key={skill} className="soft-skill-pill">
+                  {skill}
+                </span>
+              ))}
+            </div>
+
+            <div className="skills-panel__subblock">
+              <h4 className="skills-panel__subtitle">
+                Tools &amp; Technologies
+              </h4>
+              <div className="soft-skills-list">
+                {technicalToolsData.map((tool) => (
+                  <span
+                    key={tool}
+                    className="soft-skill-pill soft-skill-pill--tech"
+                  >
+                    {tool}
                   </span>
                 ))}
               </div>
             </div>
-          ))}
+          </div>
         </div>
       </div>
     </section>

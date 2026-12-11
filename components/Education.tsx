@@ -5,16 +5,17 @@ export function Education() {
   return (
     <section id="education" className="section section--education">
       <div className="container">
-        <div className="sketch-section-header">
-          <span className="sketch-label">Entry 06 — Education</span>
+        <div className="sketch-section-header" data-reveal="heading">
+          <span className="sketch-label">Education</span>
           <h2 className="sketch-section-title">Academic Background</h2>
           <p className="sketch-section-subtitle">
-            Formal education, degree specialization, and academic foundations in computer science.
+            Formal education, degree specialization, and academic foundations in
+            computer science.
           </p>
         </div>
 
         <div className="sketch-education__wrap">
-          <div className="sketch-timeline sketch-timeline--single">
+          <div className="sketch-timeline sketch-timeline--single" data-reveal-group>
             {educationData.map((item) => (
               <div key={item.id} className="sketch-timeline-item">
                 <div className="sketch-timeline-marker" aria-hidden="true">

@@ -9,14 +9,11 @@ interface NavItem {
   id: string;
 }
 
-// Full visual order: Home → Theme icon → About → Projects → Certificates → Contact
-const navBefore: NavItem[] = [
-  { label: "Home", href: "#home", id: "home" }
-];
-
-const navAfter: NavItem[] = [
+const navItems: NavItem[] = [
   { label: "About", href: "#about", id: "about" },
   { label: "Projects", href: "#projects", id: "projects" },
+  { label: "Skills", href: "#skills", id: "skills" },
+  { label: "Experience", href: "#experience", id: "experience" },
   { label: "Certificates", href: "#certificates", id: "certificates" },
   { label: "Contact", href: "#contact", id: "contact" }
 ];
@@ -28,13 +25,8 @@ export function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 36);
 
-      // Ensure Contact becomes active at the bottom of the page
       const isAtBottom =
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 60;
@@ -44,16 +36,14 @@ export function Navbar() {
         return;
       }
 
-      // Check sections from bottom to top against sticky header threshold.
-      // Unlinked sections (skills, experience, education) retain their preceding linked section ('projects')
       const activationPoint = window.scrollY + 140;
 
       const allSections = [
         { id: "contact", linkedId: "contact" },
         { id: "certificates", linkedId: "certificates" },
-        { id: "education", linkedId: "projects" },
-        { id: "experience", linkedId: "projects" },
-        { id: "skills", linkedId: "projects" },
+        { id: "education", linkedId: "experience" },
+        { id: "experience", linkedId: "experience" },
+        { id: "skills", linkedId: "skills" },
         { id: "projects", linkedId: "projects" },
         { id: "about", linkedId: "about" },
         { id: "home", linkedId: "home" }
@@ -75,7 +65,6 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile nav on escape
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen) {
@@ -95,7 +84,6 @@ export function Navbar() {
         role="navigation"
         aria-label="Main navigation"
       >
-        {/* Brand */}
         <a
           href="#home"
           className="sketch-navbar__brand"
@@ -108,43 +96,35 @@ export function Navbar() {
           <span className="brand-dot">.</span>
         </a>
 
-        {/* Desktop Navigation Links */}
-        <div className="sketch-navbar__links-desktop" role="menubar">
-          {navBefore.map((item) => (
+        <div className="sketch-navbar__links-desktop">
+          {navItems.map((item) => (
             <a
               key={item.id}
               href={item.href}
-              className={`sketch-navbar__link ${
-                activeSection === item.id ? "is-active" : ""
-              }`}
+              className={`sketch-navbar__link ${activeSection === item.id ? "is-active" : ""
+                }`}
               onClick={() => setActiveSection(item.id)}
-              role="menuitem"
             >
               {item.label}
             </a>
           ))}
 
-          {/* Theme toggle immediately before About */}
+          <span className="sketch-navbar__divider" aria-hidden="true" />
+
           <div className="nav-toggle-wrap">
             <ThemeToggle />
           </div>
 
-          {navAfter.map((item) => (
-            <a
-              key={item.id}
-              href={item.href}
-              className={`sketch-navbar__link ${
-                activeSection === item.id ? "is-active" : ""
-              }`}
-              onClick={() => setActiveSection(item.id)}
-              role="menuitem"
-            >
-              {item.label}
-            </a>
-          ))}
+          <a
+            href="/assets/docs/aeron-jhed-lachano-cv.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="sketch-navbar__cv-btn"
+          >
+            Resume
+          </a>
         </div>
 
-        {/* Mobile Hamburger Button */}
         <button
           type="button"
           className="sketch-navbar__mobile-toggle"
@@ -159,20 +139,18 @@ export function Navbar() {
         </button>
       </nav>
 
-      {/* Mobile Drawer */}
       <div
         id="mobile-menu"
         className={`sketch-navbar__mobile-drawer ${isOpen ? "is-open" : ""}`}
         aria-hidden={!isOpen}
       >
         <div className="mobile-drawer-inner container">
-          {navBefore.map((item) => (
+          {navItems.map((item) => (
             <a
               key={item.id}
               href={item.href}
-              className={`mobile-link ${
-                activeSection === item.id ? "is-active" : ""
-              }`}
+              className={`mobile-link ${activeSection === item.id ? "is-active" : ""
+                }`}
               onClick={() => {
                 setActiveSection(item.id);
                 closeMenu();
@@ -182,27 +160,21 @@ export function Navbar() {
             </a>
           ))}
 
-          {/* Mobile Theme toggle immediately before About */}
           <div className="mobile-toggle-item">
             <span className="mobile-toggle-label">Theme</span>
             <ThemeToggle />
           </div>
 
-          {navAfter.map((item) => (
-            <a
-              key={item.id}
-              href={item.href}
-              className={`mobile-link ${
-                activeSection === item.id ? "is-active" : ""
-              }`}
-              onClick={() => {
-                setActiveSection(item.id);
-                closeMenu();
-              }}
-            >
-              {item.label}
-            </a>
-          ))}
+          <a
+            href="/assets/docs/aeron-jhed-lachano-cv.pdf"
+            download="Aeron_Jhed_Lachano_CV.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn--primary btn--sm mobile-cv-btn"
+            onClick={closeMenu}
+          >
+            Download Resume
+          </a>
         </div>
       </div>
     </header>

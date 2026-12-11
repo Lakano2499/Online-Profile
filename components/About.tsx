@@ -1,24 +1,43 @@
 import React from "react";
 import Image from "next/image";
+import {
+  MapPinIcon,
+  GraduationCapIcon,
+  BuildingIcon,
+  CalendarIcon
+} from "./Icons";
 
 interface MetaPill {
-  icon: string;
-  text: string;
+  id: string;
+  label: string;
 }
 
 const metaPills: MetaPill[] = [
-  { icon: "📍", text: "Laguna, Philippines" },
-  { icon: "🎓", text: "BS Computer Science" },
-  { icon: "🏛️", text: "LSPU — Sta. Cruz Campus" },
-  { icon: "📅", text: "4th Year (2023 – Present)" }
+  { id: "location", label: "Laguna, Philippines" },
+  { id: "degree", label: "BS Computer Science" },
+  { id: "school", label: "LSPU — Sta. Cruz Campus" },
+  { id: "year", label: "4th Year (2023 – Present)" }
 ];
+
+function renderPillIcon(id: string) {
+  switch (id) {
+    case "location":
+      return <MapPinIcon size={16} />;
+    case "degree":
+      return <GraduationCapIcon size={16} />;
+    case "school":
+      return <BuildingIcon size={16} />;
+    default:
+      return <CalendarIcon size={16} />;
+  }
+}
 
 export function About() {
   return (
     <section id="about" className="section section--about">
       <div className="container">
-        <div className="sketch-section-header">
-          <span className="sketch-label">Entry 02 — Background</span>
+        <div className="sketch-section-header" data-reveal="heading">
+          <span className="sketch-label">Background</span>
           <h2 className="sketch-section-title">A Bit About Who I Am</h2>
           <p className="sketch-section-subtitle">
             Computer science student, software builder, and data analytics enthusiast.
@@ -26,9 +45,11 @@ export function About() {
         </div>
 
         <div className="sketch-about__grid">
-
-          {/* Portrait Column */}
-          <div className="sketch-about__portrait-wrap">
+          <div
+            className="sketch-about__portrait-wrap"
+            data-reveal="card"
+            data-tilt="left"
+          >
             <div className="sketch-polaroid">
               <div className="sketch-polaroid__tape" aria-hidden="true" />
               <div className="sketch-polaroid__photo">
@@ -42,7 +63,7 @@ export function About() {
               </div>
               <div className="sketch-polaroid__footer">
                 <span className="handwritten-caption">
-                  Aeron Jhed V. Lachano ✎
+                  Aeron Jhed V. Lachano
                 </span>
               </div>
             </div>
@@ -54,8 +75,11 @@ export function About() {
             </div>
           </div>
 
-          {/* Bio & Details Column */}
-          <div className="sketch-about__bio-card">
+          <div
+            className="sketch-about__bio-card"
+            data-reveal="card"
+            data-tilt="right"
+          >
             <div className="sketch-about__bio-text">
               <p>
                 I&apos;m a fourth-year Computer Science student at Laguna State
@@ -74,19 +98,17 @@ export function About() {
               </p>
             </div>
 
-            {/* Metadata Pills */}
             <div className="sketch-about__pills">
               {metaPills.map((pill) => (
-                <div key={pill.text} className="sketch-pill">
+                <div key={pill.id} className="sketch-pill">
                   <span className="sketch-pill__icon" aria-hidden="true">
-                    {pill.icon}
+                    {renderPillIcon(pill.id)}
                   </span>
-                  <span className="sketch-pill__text">{pill.text}</span>
+                  <span className="sketch-pill__text">{pill.label}</span>
                 </div>
               ))}
             </div>
           </div>
-
         </div>
       </div>
     </section>

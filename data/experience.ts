@@ -45,7 +45,7 @@ export const experienceData: TimelineItem[] = [
     id: "rizal-data-entry",
     title: "Data Entry & Administrative Support",
     institution: "Municipality of Rizal, Laguna",
-    period: "2 Months",
+    period: "1 Month",
     highlights: [
       "Managed municipal data entry tasks with high accuracy and efficiency.",
       "Prepared and formatted presentation decks for municipal office reporting.",

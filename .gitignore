@@ -47,3 +47,9 @@ temp/
 # Next.js build output
 .next/
 scratch/
+
+# TypeScript incremental build info
+tsconfig.tsbuildinfo
+
+# Local agent tooling
+.agents/

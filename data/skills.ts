@@ -1,62 +1,66 @@
-export interface SkillGroup {
+export interface FocusArea {
   id: string;
-  category: string;
-  icon: string;
-  annotation?: string;
-  skills: string[];
+  title: string;
+  icon: "code" | "brain" | "network";
+  badge: "Core Skill" | "Interest / Learning";
+  badgeType: "core" | "interest";
+  description: string;
 }
 
-export const skillsData: SkillGroup[] = [
+export const focusAreasData: FocusArea[] = [
   {
-    id: "languages",
-    category: "Languages",
+    id: "software-development",
+    title: "Software Development",
     icon: "code",
-    annotation: "Core programming",
-    skills: ["Python", "Dart", "JavaScript", "HTML", "CSS", "GDScript"]
+    badge: "Core Skill",
+    badgeType: "core",
+    description:
+      "Building web applications, cross-platform mobile apps, and interactive 2D games using Python, Dart, Flutter, JavaScript, Laravel, Godot, Firebase, and Supabase."
   },
   {
-    id: "frameworks",
-    category: "Frameworks & Tools",
-    icon: "tools",
-    annotation: "App & game dev",
-    skills: ["Flutter", "Godot", "Bootstrap", "VS Code", "Git", "GitHub"]
-  },
-  {
-    id: "ml-nlp",
-    category: "Machine Learning & NLP",
+    id: "intelligent-systems",
+    title: "Intelligent Systems",
     icon: "brain",
-    annotation: "Applied models",
-    skills: [
-      "BERT",
-      "spaCy",
-      "NLTK",
-      "Text Classification",
-      "Jupyter Notebook"
-    ]
+    badge: "Interest / Learning",
+    badgeType: "interest",
+    description:
+      "Exploring applied machine learning and NLP workflows—including BERT, spaCy, NLTK, text classification, and AI-assisted systems—through coursework and hands-on projects."
   },
   {
-    id: "networking",
-    category: "Networking",
+    id: "basic-networking",
+    title: "Basic Networking",
     icon: "network",
-    annotation: "Cisco & protocols",
-    skills: [
-      "Cisco IOS",
-      "Routing Protocols",
-      "Packet Tracer",
-      "Network Topologies",
-      "CLI"
-    ]
-  },
-  {
-    id: "collaboration",
-    category: "Collaboration",
-    icon: "team",
-    annotation: "Agile & git flow",
-    skills: [
-      "Team Projects",
-      "GitHub Collaboration",
-      "Agile Workflows",
-      "Code Review"
-    ]
+    badge: "Interest / Learning",
+    badgeType: "interest",
+    description:
+      "Building foundational networking skills across Cisco IOS, routing protocols, Packet Tracer simulations, network topologies, and CLI configuration."
   }
+];
+
+export const softSkillsData: string[] = [
+  "Problem Solving",
+  "Team Collaboration",
+  "Agile Workflows",
+  "Attention to Detail",
+  "Code Review",
+  "Critical Thinking",
+  "Communication",
+  "Continuous Learning",
+  "Time Management",
+  "GitHub Collaboration"
+];
+
+export const technicalToolsData: string[] = [
+  "Python",
+  "Dart",
+  "JavaScript",
+  "HTML & CSS",
+  "GDScript",
+  "Flutter",
+  "Godot",
+  "Laravel",
+  "Git & GitHub",
+  "BERT / spaCy / NLTK",
+  "Firebase & Supabase",
+  "Cisco Packet Tracer"
 ];

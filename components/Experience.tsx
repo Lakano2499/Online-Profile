@@ -1,24 +1,28 @@
 import React from "react";
 import { experienceData, collaborationData } from "@/data/experience";
+import { BriefcaseIcon, UsersIcon } from "./Icons";
 
 export function Experience() {
   return (
     <section id="experience" className="section section--experience">
       <div className="container">
-        <div className="sketch-section-header">
-          <span className="sketch-label">Entry 05 — Experience &amp; Collaboration</span>
-          <h2 className="sketch-section-title">Experience &amp; Team Collaboration</h2>
+        <div className="sketch-section-header" data-reveal="heading">
+          <span className="sketch-label">Experience &amp; Collaboration</span>
+          <h2 className="sketch-section-title">
+            Experience &amp; Team Collaboration
+          </h2>
           <p className="sketch-section-subtitle">
-            Professional administrative support roles and collaborative software development responsibilities.
+            Administrative support roles and collaborative software development
+            responsibilities.
           </p>
         </div>
 
-        <div className="sketch-timeline-columns">
-
-          {/* Work Experience Column */}
+        <div className="sketch-timeline-columns" data-reveal-group>
           <div className="sketch-timeline-col">
             <div className="sketch-timeline-col__header">
-              <span className="sketch-col-icon" aria-hidden="true">💼</span>
+              <span className="sketch-col-icon" aria-hidden="true">
+                <BriefcaseIcon size={19} />
+              </span>
               <h3 className="sketch-col-title">Work Experience</h3>
             </div>
 
@@ -32,7 +36,9 @@ export function Experience() {
                     <div className="sketch-timeline-card__top">
                       <h4 className="sketch-item-title">{item.title}</h4>
                       {item.sketchTag && (
-                        <span className="handwritten-chip">{item.sketchTag}</span>
+                        <span className="handwritten-chip">
+                          {item.sketchTag}
+                        </span>
                       )}
                     </div>
                     <p className="sketch-item-inst">{item.institution}</p>
@@ -50,10 +56,11 @@ export function Experience() {
             </div>
           </div>
 
-          {/* Team Collaboration Column */}
           <div className="sketch-timeline-col">
             <div className="sketch-timeline-col__header">
-              <span className="sketch-col-icon" aria-hidden="true">🤝</span>
+              <span className="sketch-col-icon" aria-hidden="true">
+                <UsersIcon size={19} />
+              </span>
               <h3 className="sketch-col-title">Team Collaboration</h3>
             </div>
 
@@ -67,7 +74,9 @@ export function Experience() {
                     <div className="sketch-timeline-card__top">
                       <h4 className="sketch-item-title">{item.title}</h4>
                       {item.sketchTag && (
-                        <span className="handwritten-chip">{item.sketchTag}</span>
+                        <span className="handwritten-chip">
+                          {item.sketchTag}
+                        </span>
                       )}
                     </div>
                     <p className="sketch-item-inst">{item.context}</p>
@@ -82,7 +91,6 @@ export function Experience() {
               ))}
             </div>
           </div>
-
         </div>
       </div>
     </section>

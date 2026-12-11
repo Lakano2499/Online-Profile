@@ -149,8 +149,8 @@ export function Certificates() {
     <section id="certificates" className="section section--certificates">
       <div className="container">
         {/* Section Header with Dynamic Certificate Count */}
-        <div className="sketch-section-header">
-          <span className="sketch-label">Entry 07 — Credentials ({certCount})</span>
+        <div className="sketch-section-header" data-reveal="heading">
+          <span className="sketch-label">Credentials ({certCount})</span>
           <h2 className="sketch-section-title">Certificates &amp; Training</h2>
           <p className="sketch-section-subtitle">
             Showing {certCount} verified completions, workshop credentials, and technical seminar participations.
@@ -159,7 +159,7 @@ export function Certificates() {
 
         {/* Empty State when no certificates are configured */}
         {certCount === 0 ? (
-          <div className="sketch-card sketch-cert-empty">
+          <div className="sketch-card sketch-cert-empty" data-reveal="card">
             <div className="sketch-card__tape-accent" aria-hidden="true" />
             <div className="sketch-cert-empty__inner">
               <div className="sketch-cert-empty__icon-wrap" aria-hidden="true">
@@ -204,7 +204,7 @@ export function Certificates() {
           </div>
         ) : (
           /* Compact Responsive Certificate Cards Grid */
-          <div className="sketch-cert-grid" role="list" aria-label="Certificates list">
+          <div className="sketch-cert-grid" data-reveal-group role="list" aria-label="Certificates list">
             {certificatesData.map((cert) => (
               <article
                 key={cert.id}
@@ -239,11 +239,10 @@ export function Certificates() {
                     </div>
 
                     <span
-                      className={`sketch-cert-card__type ${
-                        cert.type === "Completion"
-                          ? "sketch-cert-card__type--completion"
-                          : "sketch-cert-card__type--participation"
-                      }`}
+                      className={`sketch-cert-card__type ${cert.type === "Completion"
+                        ? "sketch-cert-card__type--completion"
+                        : "sketch-cert-card__type--participation"
+                        }`}
                     >
                       {cert.type}
                     </span>
@@ -345,11 +344,10 @@ export function Certificates() {
               <div className="sketch-modal__details">
                 <div className="sketch-modal__badge-row">
                   <span
-                    className={`sketch-cert-card__type ${
-                      selectedCert.type === "Completion"
-                        ? "sketch-cert-card__type--completion"
-                        : "sketch-cert-card__type--participation"
-                    }`}
+                    className={`sketch-cert-card__type ${selectedCert.type === "Completion"
+                      ? "sketch-cert-card__type--completion"
+                      : "sketch-cert-card__type--participation"
+                      }`}
                   >
                     Certificate of {selectedCert.type}
                   </span>
